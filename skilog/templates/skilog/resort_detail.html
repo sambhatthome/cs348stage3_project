@@ -1,0 +1,46 @@
+{% extends "skilog/base.html" %}
+{% block content %}
+<h1>{{ resort.name }}</h1>
+<div class="card">
+  <div class="stats">
+    <div class="stat">Location<b>{{ resort.city }}, {{ resort.state }}</b></div>
+    <div class="stat">Mountain range<b>{{ resort.mountain_range }}</b></div>
+    <div class="stat">Nearest major metro<b>{{ resort.nearest_metro }}</b>{{ resort.miles_to_nearest_metro }} miles</div>
+    <div class="stat">Base / summit<b>{{ resort.base_elev_ft }} / {{ resort.summit_elev_ft }} ft</b></div>
+    <div class="stat">Vertical<b>{{ resort.vertical_ft }} ft</b></div>
+    <div class="stat">Skiable acres<b>{{ resort.skiable_acres }}</b></div>
+    <div class="stat">Lifts<b>{{ resort.num_lifts }}</b></div>
+    <div class="stat">Passes<b>{{ resort.passes.all|join:", "|default:"–" }}</b></div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <div class="card">
+    <h2>Snowfall by season</h2>
+    <table>
+      <tr><th>Season</th><th>Total snowfall (in)</th></tr>
+      {% for s in snowfall %}<tr><td>{{ s.season }}</td><td>{{ s.total_snowfall_in }}</td></tr>
+      {% empty %}<tr><td colspan="2">No data.</td></tr>{% endfor %}
+    </table>
+  </div>
+  <div class="card">
+    <h2>Average monthly temperature</h2>
+    <table>
+      <tr><th>Month</th><th>Avg high (°F)</th><th>Avg low (°F)</th></tr>
+      {% for c in climate %}<tr><td>{{ c.month }}</td><td>{{ c.avg_high_f }}</td><td>{{ c.avg_low_f }}</td></tr>
+      {% empty %}<tr><td colspan="3">No data.</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>My ski days here</h2>
+  <table>
+    <tr><th>Date</th><th>Snow</th><th>Runs</th><th>Vertical (ft)</th><th>Rating</th></tr>
+    {% for d in ski_days %}<tr><td>{{ d.date }}</td><td>{{ d.condition }}</td><td>{{ d.runs }}</td>
+      <td>{{ d.vertical_skied_ft }}</td><td>{{ d.rating }}/5</td></tr>
+    {% empty %}<tr><td colspan="5">None yet.</td></tr>{% endfor %}
+  </table>
+</div>
+<p style="font-size:.85rem;color:#6b7a8c">Snowfall by season from OnTheSnow. Temperatures: long-term averages for a nearby town (Breckenridge approximate).</p>
+{% endblock %}

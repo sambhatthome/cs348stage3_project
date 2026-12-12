@@ -1,0 +1,18 @@
+{% extends "skilog/base.html" %}
+{% block content %}
+<h1>Ski Resorts</h1>
+<table>
+  <tr><th>Resort</th><th>City</th><th>Mountain range</th><th>Nearest major metro</th><th>Summit (ft)</th>
+      <th>Vertical (ft)</th><th>Skiable acres</th><th>Lifts</th><th>Avg snowfall (in)</th><th>Passes</th></tr>
+  {% for r in resorts %}
+  <tr>
+    <td><a href="{% url 'resort_detail' r.pk %}">{{ r.name }}</a></td>
+    <td>{{ r.city }}, {{ r.state }}</td><td>{{ r.mountain_range }}</td>
+    <td>{{ r.nearest_metro }} ({{ r.miles_to_nearest_metro }} mi)</td>
+    <td>{{ r.summit_elev_ft }}</td><td>{{ r.vertical_ft }}</td><td>{{ r.skiable_acres }}</td><td>{{ r.num_lifts }}</td>
+    <td>{{ r.avg_snowfall|floatformat:0|default:"–" }}</td><td>{{ r.passes.all|join:", " }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p style="font-size:.85rem;color:#6b7a8c">Resort facts are approximate. Snowfall: season totals from OnTheSnow, 2021–22 to 2024–25. Temperatures: long-term averages for a nearby town (Breckenridge approximate).</p>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "skilog/base.html" %}
+{% block content %}
+<h1>Ski Day Report</h1>
+<div class="card">
+  <form method="get">
+    {{ form.non_field_errors }}
+    <div class="filters">
+      {% for field in form %}
+      <div>{{ field.label_tag }} {{ field }} {{ field.errors }}</div>
+      {% endfor %}
+    </div>
+    <p><button class="btn" type="submit">Run report</button>
+       <a class="btn secondary" href="{% url 'report' %}">Clear</a></p>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Summary</h2>
+  <div class="stats">
+    <div class="stat">Ski days<b>{{ stats.num_days }}</b></div>
+    <div class="stat">Total vertical<b>{{ stats.total_vertical|default:0 }} ft</b></div>
+    <div class="stat">Total runs<b>{{ stats.total_runs|default:0 }}</b></div>
+    <div class="stat">Avg runs / day<b>{{ stats.avg_runs|floatformat:1|default:"–" }}</b></div>
+    <div class="stat">Avg vertical / day<b>{{ stats.avg_vertical|floatformat:0|default:"–" }} ft</b></div>
+    <div class="stat">Avg rating<b>{{ stats.avg_rating|floatformat:2|default:"–" }}</b></div>
+  </div>
+</div>
+
+{% if by_resort %}
+<div class="card">
+  <h2>By resort</h2>
+  <table>
+    <tr><th>Resort</th><th>Days</th><th>Vertical (ft)</th><th>Avg rating</th></tr>
+    {% for r in by_resort %}
+    <tr><td>{{ r.resort__name }}</td><td>{{ r.n }}</td><td>{{ r.vert }}</td><td>{{ r.rating|floatformat:2 }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>Matching ski days</h2>
+  <table>
+    <tr><th>Date</th><th>Resort</th><th>Mountain range</th><th>Nearest metro</th><th>Snow</th><th>Runs</th><th>Vertical (ft)</th><th>Rating</th><th>With</th></tr>
+    {% for d in days %}
+    <tr><td>{{ d.date }}</td><td>{{ d.resort.name }}</td><td>{{ d.resort.mountain_range }}</td><td>{{ d.resort.nearest_metro }}</td><td>{{ d.condition }}</td>
+        <td>{{ d.runs }}</td><td>{{ d.vertical_skied_ft }}</td><td>{{ d.rating }}/5</td>
+        <td>{{ d.companions.all|join:", "|default:"Solo" }}</td></tr>
+    {% empty %}<tr><td colspan="9">No ski days match these filters.</td></tr>{% endfor %}
+  </table>
+</div>
+
+<details class="card"><summary>Show generated SQL (for the demo)</summary><pre>{{ sql }}</pre></details>
+{% endblock %}

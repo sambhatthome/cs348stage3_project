@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}Ski Resort Explorer{% endblock %}</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f7fb; color: #1d2733; }
+  header { background: #1f4e79; color: #fff; padding: 12px 24px; display: flex; gap: 24px; align-items: center; }
+  header a { color: #fff; text-decoration: none; font-weight: 600; }
+  header .brand { font-size: 1.2rem; margin-right: auto; }
+  main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border-bottom: 1px solid #dde3ea; padding: 8px 10px; text-align: left; font-size: .92rem; }
+  th { background: #e8eef5; }
+  .btn { display: inline-block; padding: 6px 12px; border-radius: 6px; background: #1f4e79; color: #fff;
+         text-decoration: none; border: none; cursor: pointer; font-size: .9rem; }
+  .btn.secondary { background: #6b7a8c; } .btn.danger { background: #b23b3b; }
+  .card { background: #fff; padding: 16px 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 20px; }
+  .msg { background: #e3f4e6; border-left: 4px solid #2e8b57; padding: 8px 12px; margin-bottom: 16px; }
+  .errorlist { color: #b23b3b; }
+  form p { margin: 8px 0; } label { font-weight: 600; margin-right: 6px; }
+  .filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 20px; }
+  .filters div { display: flex; flex-direction: column; } .filters label { margin-bottom: 3px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .stat { background: #e8eef5; border-radius: 8px; padding: 10px 14px; }
+  .stat b { display: block; font-size: 1.3rem; }
+  #id_companions { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  pre { white-space: pre-wrap; background: #1d2733; color: #d6e2ee; padding: 10px; border-radius: 6px; font-size: .8rem; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="{% url 'skiday_list' %}">⛷ Ski Resort Explorer</a>
+  <a href="{% url 'resort_list' %}">Resorts</a>
+  <a href="{% url 'skiday_list' %}">Ski Days</a>
+  <a href="{% url 'skiday_create' %}">Add Day</a>
+  <a href="{% url 'report' %}">Report</a>
+</header>
+<main>
+  {% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

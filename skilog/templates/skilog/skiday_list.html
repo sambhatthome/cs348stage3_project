@@ -1,0 +1,18 @@
+{% extends "skilog/base.html" %}
+{% block content %}
+<h1>Ski Days <a class="btn" href="{% url 'skiday_create' %}">+ Add ski day</a></h1>
+<table>
+  <tr><th>Date</th><th>Resort</th><th>Snow</th><th>Runs</th><th>Vertical (ft)</th><th>Rating</th><th>With</th><th></th></tr>
+  {% for d in days %}
+  <tr>
+    <td>{{ d.date }}</td><td><a href="{% url 'resort_detail' d.resort.pk %}">{{ d.resort.name }}</a></td><td>{{ d.condition }}</td><td>{{ d.runs }}</td>
+    <td>{{ d.vertical_skied_ft }}</td><td>{{ d.rating }}/5</td>
+    <td>{{ d.companions.all|join:", "|default:"Solo" }}</td>
+    <td style="white-space:nowrap">
+      <a class="btn secondary" href="{% url 'skiday_update' d.pk %}">Edit</a>
+      <a class="btn danger" href="{% url 'skiday_delete' d.pk %}">Delete</a>
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="8">No ski days yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}
